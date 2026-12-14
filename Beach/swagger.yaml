@@ -1,52 +1,143 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Beach: 
-      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/Beach/model.yaml#/Beach"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.PointOfInterest/Beach/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised geographic description of a beach.
   title: Beach
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Beach
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/Beach/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/Beach/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised geographic description of a beach.
+  version: 0.0.2
+externalDocs:
+  description: Beach data model
+  url: https://github.com/smart-data-models/dataModel.PointOfInterest/tree/master/Beach
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBeachEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Beach
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Beach'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInterest/Beach/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Beach:Beach-A-Concha-123456
+                    type: Beach
+                    accessType:
+                    - privateVehicle
+                    - onFoot
+                    - publicTransport
+                    address:
+                      addressCountry: ES
+                      addressLocality: Vilagarcía de Arousa
+                    beachType:
+                    - whiteSand
+                    - urban
+                    - calmWaters
+                    description: La Playa de A Concha se presenta .....
+                    facilities:
+                    - promenade
+                    - showers
+                    - cleaningServices
+                    - lifeGuard
+                    length: 450
+                    location:
+                      coordinates:
+                      - -8.768460000000001
+                      - 42.60214472222222
+                      type: Point
+                    name: Playa de a Concha
+                    occupationRate: high
+                    source: http://www.tourspain.es
+                    width: 51
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInterest/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInterest/Beach/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Beach:Beach-A-Concha-123456
+                    type: Beach
+                    accessType:
+                      type: Property
+                      value:
+                      - privateVehicle
+                      - onFoot
+                      - publicTransport
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: ES
+                        addressLocality: Vilagarcía de Arousa
+                    beachType:
+                      type: Property
+                      value:
+                      - whiteSand
+                      - urban
+                      - calmWaters
+                    description:
+                      type: Property
+                      value: La Playa de A Concha se presenta .....
+                    facilities:
+                      type: Property
+                      value:
+                      - promenade
+                      - showers
+                      - cleaningServices
+                      - lifeGuard
+                    length:
+                      type: Property
+                      value: 450
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.768460000000001
+                        - 42.60214472222222
+                    name:
+                      type: Property
+                      value: Playa de a Concha
+                    occupationRate:
+                      type: Property
+                      value: high
+                    source:
+                      type: Property
+                      value: http://www.tourspain.es
+                    width:
+                      type: Property
+                      value: 51
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInterest/master/context.jsonld
+components:
+  schemas:
+    Beach:
+      $ref: https://smart-data-models.github.io/dataModel.PointOfInterest/Beach/model.yaml#/Beach

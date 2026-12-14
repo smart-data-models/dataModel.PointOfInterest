@@ -1,52 +1,163 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Store: 
-      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/Store/model.yaml#/Store"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.PointOfInterest/Store/swagger.yaml
 info:
-  description:  |
-    This entity Type models stores/shops in the city.
   title: Store
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Store
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/Store/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/Store/examples/example-normalized.jsonld"
+  description: This entity Type models stores/shops in the city.
+  version: 0.0.1
+externalDocs:
+  description: Store data model
+  url: https://github.com/smart-data-models/dataModel.PointOfInterest/tree/master/Store
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStoreEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Store
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Store'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInterest/Store/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Store:santander:COM4111
+                    type: Store
+                    category: GroceryStore
+                    currenciesAccepted:
+                    - EUR
+                    dataProvider: http://www.smartsantander.eu/
+                    description: Cosmetica natural fabricada en Santander.
+                    email: email@example.com
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.8077562
+                      - 43.4628255
+                    logo: http://www.comerciosantander.com/imagenes/Comercios/124F214A-CE55-5A33-A77D-679C0F848FFC_logo.jpg/resize/50/100
+                    name: MARTA KAUFMANN
+                    openingHoursSpecification:
+                    - opens: 00:02:00
+                      closes: '23:59:00'
+                      dayOfWeek: Monday
+                    - opens: 00:01:00
+                      closes: '23:59:00'
+                      dayOfWeek: Tuesday
+                    - opens: 00:01:00
+                      closes: '23:59:00'
+                      dayOfWeek: Wednesday
+                    - opens: 00:01:00
+                      closes: '23:59:00'
+                      dayOfWeek: Thursday
+                    - opens: 00:01:00
+                      closes: '23:59:00'
+                      dayOfWeek: Friday
+                    paymentAccepted:
+                    - cash
+                    - paypal
+                    source: https://api.smartsantander.eu/
+                    telephone: (+34) 942 123 123
+                    url: https://exampleStoreUrl.com
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInterest/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInterest/Store/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Store:santander:COM4111
+                    type: Store
+                    source:
+                      type: Property
+                      value: https://api.smartsantander.eu/
+                    dataProvider:
+                      type: Property
+                      value: http://www.smartsantander.eu/
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.8077562
+                        - 43.4628255
+                    name:
+                      type: Property
+                      value: MARTA KAUFMANN
+                    description:
+                      type: Property
+                      value: Cosmetica natural fabricada en Santander.
+                    currenciesAccepted:
+                      type: Property
+                      value:
+                      - EUR
+                    paymentAccepted:
+                      type: Property
+                      value:
+                      - cash
+                      - paypal
+                    openingHoursSpecification:
+                      type: Property
+                      value:
+                      - opens: 00:02:00
+                        closes: '23:59:00'
+                        dayOfWeek: Monday
+                      - opens: 00:01:00
+                        closes: '23:59:00'
+                        dayOfWeek: Tuesday
+                      - opens: 00:01:00
+                        closes: '23:59:00'
+                        dayOfWeek: Wednesday
+                      - opens: 00:01:00
+                        closes: '23:59:00'
+                        dayOfWeek: Thursday
+                      - opens: 00:01:00
+                        closes: '23:59:00'
+                        dayOfWeek: Friday
+                    logo:
+                      type: Property
+                      value: http://www.comerciosantander.com/imagenes/Comercios/124F214A-CE55-5A33-A77D-679C0F848FFC_logo.jpg/resize/50/100
+                    telephone:
+                      type: Property
+                      value: (+34) 942 123 123
+                    email:
+                      type: Property
+                      value: email@example.com
+                    url:
+                      type: Property
+                      value: https://exampleStoreUrl.com
+                    category:
+                      type: Property
+                      value: GroceryStore
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInterest/master/context.jsonld
+components:
+  schemas:
+    Store:
+      $ref: https://smart-data-models.github.io/dataModel.PointOfInterest/Store/model.yaml#/Store
