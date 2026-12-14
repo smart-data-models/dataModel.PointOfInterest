@@ -1,52 +1,234 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PointOfInterest: 
-      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/PointOfInterest/model.yaml#/PointOfInterest"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.PointOfInterest/PointOfInterest/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised geographic description of a Point of Interest
   title: PointOfInterest
-  version: "0.3.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PointOfInterest
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/PointOfInterest/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.PointOfInterest/PointOfInterest/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised geographic description of a Point of Interest
+  version: 0.3.1
+externalDocs:
+  description: PointOfInterest data model
+  url: https://github.com/smart-data-models/dataModel.PointOfInterest/tree/master/PointOfInterest
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPointOfInterestEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PointOfInterest
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PointOfInterest'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInterest/PointOfInterest/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PointOfInterest:PointOfInterest-A-Concha-123456
+                    type: PointOfInterest
+                    additionalInfoURL: urn:ngsi-ld:Point:34E4:A234
+                    address:
+                      addressCountry: ES
+                      addressLocality: Vilagarcia de Arousa
+                    category:
+                    - '113'
+                    description: La Playa de A Concha se presenta como una continuacion de la Playa de Compostela, una de las mas frecuentadas de Vilagarcia.
+                    location:
+                      type: Point
+                      coordinates:
+                      - -8.768460000000001
+                      - 42.60214472222222
+                    municipalityInfo:
+                      district: Bangalore Urban
+                      ulbName: BMC
+                      cityID: '23'
+                      stateName: Karnataka
+                      cityName: Bangalore
+                      zoneID: '2'
+                      wardNum: 4
+                    name: Playa de a Concha
+                    refSeeAlso:
+                    - urn:ngsi-ld:SeeAlso:Beach-A-Concha-123456
+                    source: http://www.tourspain.es
+                    wardId: ''
+                    zoneId: ''
+                    zoneName: ''
+                    title: Cusamè
+                    relevance: 1
+                    image: https://smartdatamodels.org/extra/cusame.png
+                    priceRange: 25-150€
+                    capacity: 55
+                    occupancy: 50
+                    openingHours: Mo-Su 00:00-23:59
+                    openingHoursSpecification:
+                    - '@type': OpeningHoursSpecification
+                      dayOfWeek: Monday
+                      opens: 00:00
+                      closes: '23:59'
+                    - '@type': OpeningHoursSpecification
+                      dayOfWeek: Tuesday
+                      opens: 00:00
+                      closes: '23:59'
+                    - '@type': OpeningHoursSpecification
+                      dayOfWeek: Wednesday
+                      opens: 00:00
+                      closes: '23:59'
+                    - '@type': OpeningHoursSpecification
+                      dayOfWeek: Thursday
+                      opens: 00:00
+                      closes: '23:59'
+                    - '@type': OpeningHoursSpecification
+                      dayOfWeek: Friday
+                      opens: 00:00
+                      closes: '23:59'
+                    - '@type': OpeningHoursSpecification
+                      dayOfWeek: Saturday
+                      opens: 00:00
+                      closes: '23:59'
+                    - '@type': OpeningHoursSpecification
+                      dayOfWeek: Sunday
+                      opens: 00:00
+                      closes: '23:59'
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInterest/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.PointOfInterest/PointOfInterest/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PointOfInterest:PointOfInterest-A-Concha-123456
+                    type: PointOfInterest
+                    additionalInfoURL:
+                      type: Relationship
+                      object: urn:ngsi-ld:Point:34E4:A234
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: ES
+                        addressLocality: Vilagarcia de Arousa
+                    category:
+                      type: Property
+                      value:
+                      - '113'
+                    description:
+                      type: Property
+                      value: La Playa de A Concha se presenta como una continuacion de la Playa de Compostela, una de las mas frecuentadas de Vilagarcia.
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.768460000000001
+                        - 42.60214472222222
+                    municipalityInfo:
+                      type: Property
+                      value:
+                        district: Bangalore Urban
+                        ulbName: BMC
+                        cityID: '23'
+                        stateName: Karnataka
+                        cityName: Bangalore
+                        zoneID: '2'
+                        wardNum: 4
+                    name:
+                      type: Property
+                      value: Playa de a Concha
+                    refSeeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:SeeAlso:Beach-A-Concha-123456
+                    source:
+                      type: Property
+                      value: http://www.tourspain.es
+                    wardId:
+                      type: Property
+                      value: ''
+                    zoneId:
+                      type: Property
+                      value: ''
+                    zoneName:
+                      type: Property
+                      value: ''
+                    title:
+                      type: Property
+                      value: Cusamè
+                    relevance:
+                      type: Property
+                      value: 1
+                    image:
+                      type: Property
+                      value: https://smartdatamodels.org/extra/cusame.png
+                    priceRange:
+                      type: Property
+                      value: 25-150€
+                    capacity:
+                      type: Property
+                      value: 55
+                    occupancy:
+                      type: Property
+                      value: 50
+                    openingHours:
+                      type: Property
+                      value: Mo-Su 00:00-23:59
+                    openingHoursSpecification:
+                      type: Property
+                      value:
+                      - '@type': OpeningHoursSpecification
+                        dayOfWeek: Monday
+                        opens: 00:00
+                        closes: '23:59'
+                      - '@type': OpeningHoursSpecification
+                        dayOfWeek: Tuesday
+                        opens: 00:00
+                        closes: '23:59'
+                      - '@type': OpeningHoursSpecification
+                        dayOfWeek: Wednesday
+                        opens: 00:00
+                        closes: '23:59'
+                      - '@type': OpeningHoursSpecification
+                        dayOfWeek: Thursday
+                        opens: 00:00
+                        closes: '23:59'
+                      - '@type': OpeningHoursSpecification
+                        dayOfWeek: Friday
+                        opens: 00:00
+                        closes: '23:59'
+                      - '@type': OpeningHoursSpecification
+                        dayOfWeek: Saturday
+                        opens: 00:00
+                        closes: '23:59'
+                      - '@type': OpeningHoursSpecification
+                        dayOfWeek: Sunday
+                        opens: 00:00
+                        closes: '23:59'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.PointOfInterest/master/context.jsonld
+components:
+  schemas:
+    PointOfInterest:
+      $ref: https://smart-data-models.github.io/dataModel.PointOfInterest/PointOfInterest/model.yaml#/PointOfInterest
